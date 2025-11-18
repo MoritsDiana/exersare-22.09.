@@ -1,38 +1,46 @@
-def citeste_lista_int():
-    n = int(input('Nr. de elemente (int) = '))
-    lista_int = []
-    for i in range(n):
-        elem = int(input(f'Elementul {i} este: '))
-        lista_int.append(elem)
-    return lista_int
+def problema1():
+    key_value = {
+        2: '56',
+        1: '2',
+        4: '12',
+        5: '24',
+        6: '18',
+        3: '323'
+    }
 
-def citeste_lista_float():
-    n = int(input('Nr. de elemente (float) = '))
-    lista_float = []
-    for i in range(n):
-        elem = float(input(f'Elementul {i} este: '))
-        lista_float.append(elem)
-    return lista_float
+    valori = []
+    for key in key_value:
+        valori.append(int(key_value[key]))
 
-def citeste_lista_str():
-    n = int(input('Nr. de elemente (str) = '))
-    lista_str = []
-    for i in range(n):
-        elem = input(f'Elementul {i} este: ')
-        lista_str.append(elem)
-    return lista_str
+    valori.sort()
 
-lista_int = citeste_lista_int()
-print("Lista de int:", lista_int)
-if lista_int:
-    print("Tipul elementului din lista de int:", type(lista_int[0]))
+    for v in valori:
+        print(v, end=" ")
+    print()
 
-lista_float = citeste_lista_float()
-print("Lista de float:", lista_float)
-if lista_float:
-    print("Tipul elementului din lista de float:", type(lista_float[0]))
 
-lista_str = citeste_lista_str()
-print("Lista de str:", lista_str)
-if lista_str:
-    print("Tipul elementului din lista de str:", type(lista_str[0]))
+def problema2():
+    key_value = {
+        2: '56',
+        1: '2',
+        4: '12',
+        5: '24',
+        6: '18',
+        3: '323'
+    }
+
+    elemente = []
+    for key in key_value:
+        elemente.append((key, int(key_value[key])))
+
+    elemente.sort(key=lambda x: (x[1], x[0]))
+
+    print(elemente)
+
+
+def main():
+    problema1()
+    problema2()
+
+
+main()
